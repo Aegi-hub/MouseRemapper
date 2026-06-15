@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="Devices\**\*.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Icons embedded as resources so the tray and Settings window can load them at runtime
+         (app.ico is also the exe's ApplicationIcon; the _warn/_crit variants are the low-battery tiers). -->
+    <EmbeddedResource Include="app.ico" />
+    <EmbeddedResource Include="app_warn.ico" />
+    <EmbeddedResource Include="app_crit.ico" />
+  </ItemGroup>
+
+  <!-- Auto-sign build/publish output with the self-signed cert so Smart App Control allows it.
+       Runs after both Build and Publish; never fails the build (ContinueOnError). -->
+  <Target Name="SignOutputs" AfterTargets="Build;Publish">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\sign_output.ps1&quot;" ContinueOnError="true" />
+  </Target>
+
+</Project>

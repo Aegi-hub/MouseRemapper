@@ -1,0 +1,17 @@
+# Build output
+bin/
+obj/
+
+# Visual Studio / IDE
+.vs/
+*.user
+*.suo
+
+# Personal configuration — this is NOT part of the app.
+# At runtime the app stores all profiles, binds, and the sequence library in
+# %APPDATA%\MouseRemapper. Never publish personal settings to the repo.
+Devices/
+sequences.json
+
+# Scratch / preview artifacts
+_*.png
